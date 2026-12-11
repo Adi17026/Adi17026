@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f1a"/>
+      <stop offset="0.55" stop-color="#121a2e"/>
+      <stop offset="1" stop-color="#1b2340"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a6d2f" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#e6c677"/>
+      <stop offset="1" stop-color="#8a6d2f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="nameFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cfd6e8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e6c677" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#e6c677" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <clipPath id="round"><rect width="1000" height="280" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .name { font-family: Georgia, 'Times New Roman', serif; font-size: 58px; letter-spacing: 12px; fill: url(#nameFill); opacity: 0; animation: rise 1.4s ease-out 0.2s forwards; }
+    .role { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; letter-spacing: 7px; fill: #e6c677; opacity: 0; animation: rise 1.4s ease-out 0.8s forwards; }
+    .tag { font-family: Georgia, serif; font-style: italic; font-size: 16px; fill: #9aa5c4; opacity: 0; animation: rise 1.4s ease-out 1.4s forwards; }
+    .line { opacity: 0; animation: fade 1.6s ease-out 0.5s forwards; }
+    .orb { animation: drift 9s ease-in-out infinite alternate; }
+    .orb2 { animation: drift 12s ease-in-out infinite alternate-reverse; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px);} to { opacity: 1; transform: translateY(0);} }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes drift { from { transform: translate(0,0);} to { transform: translate(30px,-12px);} }
+  </style>
+  <g clip-path="url(#round)">
+    <rect width="1000" height="280" fill="url(#bg)"/>
+    <rect width="1000" height="280" fill="url(#grid)"/>
+    <circle class="orb" cx="170" cy="60" r="190" fill="url(#glow)"/>
+    <circle class="orb2" cx="860" cy="230" r="210" fill="url(#glow)"/>
+    <g class="line">
+      <rect x="250" y="62" width="500" height="1.5" fill="url(#gold)"/>
+      <rect x="250" y="216" width="500" height="1.5" fill="url(#gold)"/>
+    </g>
+    <g fill="none" stroke="#e6c677" stroke-opacity="0.55" stroke-width="1.2" class="line">
+      <path d="M28 52V28H52"/><path d="M972 52V28H948"/>
+      <path d="M28 228V252H52"/><path d="M972 228V252H948"/>
+    </g>
+  </g>
+  <text class="name" x="500" y="136" text-anchor="middle">ADITYA CHAUHAN</text>
+  <text class="role" x="500" y="172" text-anchor="middle">MACHINE LEARNING  ·  FULL-STACK DEVELOPMENT</text>
+  <text class="tag" x="500" y="200" text-anchor="middle">Turning ideas into systems that work.</text>
+</svg>
