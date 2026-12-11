@@ -1,54 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b0f1a"/>
-      <stop offset="0.55" stop-color="#121a2e"/>
-      <stop offset="1" stop-color="#1b2340"/>
+      <stop offset="0" stop-color="#0a0614"/>
+      <stop offset="1" stop-color="#0b1228"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8a6d2f" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#e6c677"/>
-      <stop offset="1" stop-color="#8a6d2f" stop-opacity="0"/>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff"><animate attributeName="stop-color" values="#00e5ff;#a855f7;#ff2e97;#00e5ff" dur="8s" repeatCount="indefinite"/></stop>
+      <stop offset="0.5" stop-color="#a855f7"><animate attributeName="stop-color" values="#a855f7;#ff2e97;#00e5ff;#a855f7" dur="8s" repeatCount="indefinite"/></stop>
+      <stop offset="1" stop-color="#ff2e97"><animate attributeName="stop-color" values="#ff2e97;#00e5ff;#a855f7;#ff2e97" dur="8s" repeatCount="indefinite"/></stop>
     </linearGradient>
-    <linearGradient id="nameFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#cfd6e8"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#e6c677" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#e6c677" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
-    </pattern>
-    <clipPath id="round"><rect width="1000" height="280" rx="18"/></clipPath>
+    <radialGradient id="blobA"><stop offset="0" stop-color="#a855f7" stop-opacity="0.45"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blobB"><stop offset="0" stop-color="#00e5ff" stop-opacity="0.35"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blobC"><stop offset="0" stop-color="#ff2e97" stop-opacity="0.35"/><stop offset="1" stop-color="#ff2e97" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.09"/></pattern>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="round"><rect width="1000" height="300" rx="22"/></clipPath>
+    <clipPath id="type"><rect x="70" y="40" width="0" height="40"><animate attributeName="width" from="0" to="300" dur="1.6s" begin="0.3s" fill="freeze"/></rect></clipPath>
   </defs>
   <style>
-    .name { font-family: Georgia, 'Times New Roman', serif; font-size: 58px; letter-spacing: 12px; fill: url(#nameFill); opacity: 0; animation: rise 1.4s ease-out 0.2s forwards; }
-    .role { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; letter-spacing: 7px; fill: #e6c677; opacity: 0; animation: rise 1.4s ease-out 0.8s forwards; }
-    .tag { font-family: Georgia, serif; font-style: italic; font-size: 16px; fill: #9aa5c4; opacity: 0; animation: rise 1.4s ease-out 1.4s forwards; }
-    .line { opacity: 0; animation: fade 1.6s ease-out 0.5s forwards; }
-    .orb { animation: drift 9s ease-in-out infinite alternate; }
-    .orb2 { animation: drift 12s ease-in-out infinite alternate-reverse; }
-    @keyframes rise { from { opacity: 0; transform: translateY(14px);} to { opacity: 1; transform: translateY(0);} }
-    @keyframes fade { to { opacity: 1; } }
-    @keyframes drift { from { transform: translate(0,0);} to { transform: translate(30px,-12px);} }
+    .mono { font-family: 'Fira Code', Consolas, 'Courier New', monospace; }
+    .sans { font-family: 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+    .name { font-weight: 800; font-size: 78px; letter-spacing: 2px; fill: url(#neon); opacity: 0; animation: pop 1s cubic-bezier(.2,.9,.3,1.2) 1.2s forwards; }
+    .prompt { font-size: 22px; fill: #7ee787; }
+    .cursor { animation: blink 1s steps(1) infinite; }
+    .pill rect { fill: #ffffff; fill-opacity: 0.06; stroke: url(#neon); stroke-width: 1.5; }
+    .pill text { font-size: 15px; font-weight: 600; letter-spacing: 3px; fill: #e8ecff; }
+    .p1 { opacity: 0; animation: rise .8s ease-out 2.0s forwards; }
+    .p2 { opacity: 0; animation: rise .8s ease-out 2.2s forwards; }
+    .p3 { opacity: 0; animation: rise .8s ease-out 2.4s forwards; }
+    .p4 { opacity: 0; animation: rise .8s ease-out 2.6s forwards; }
+    .sym { font-size: 38px; font-weight: 700; fill: #ffffff; fill-opacity: 0.16; }
+    .f1 { animation: float 6s ease-in-out infinite alternate; }
+    .f2 { animation: float 8s ease-in-out infinite alternate-reverse; }
+    .f3 { animation: float 7s ease-in-out infinite alternate; }
+    .b1 { animation: drift 10s ease-in-out infinite alternate; }
+    .b2 { animation: drift 13s ease-in-out infinite alternate-reverse; }
+    .scan { animation: scan 5s linear infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-16px) rotate(4deg); } }
+    @keyframes drift { from { transform: translate(0,0); } to { transform: translate(50px,-20px); } }
+    @keyframes scan { from { transform: translateY(-20px); } to { transform: translateY(320px); } }
   </style>
   <g clip-path="url(#round)">
-    <rect width="1000" height="280" fill="url(#bg)"/>
-    <rect width="1000" height="280" fill="url(#grid)"/>
-    <circle class="orb" cx="170" cy="60" r="190" fill="url(#glow)"/>
-    <circle class="orb2" cx="860" cy="230" r="210" fill="url(#glow)"/>
-    <g class="line">
-      <rect x="250" y="62" width="500" height="1.5" fill="url(#gold)"/>
-      <rect x="250" y="216" width="500" height="1.5" fill="url(#gold)"/>
-    </g>
-    <g fill="none" stroke="#e6c677" stroke-opacity="0.55" stroke-width="1.2" class="line">
-      <path d="M28 52V28H52"/><path d="M972 52V28H948"/>
-      <path d="M28 228V252H52"/><path d="M972 228V252H948"/>
-    </g>
+    <rect width="1000" height="300" fill="url(#bg)"/>
+    <circle class="b1" cx="120" cy="40" r="230" fill="url(#blobA)"/>
+    <circle class="b2" cx="900" cy="270" r="250" fill="url(#blobB)"/>
+    <circle class="b1" cx="560" cy="330" r="200" fill="url(#blobC)"/>
+    <rect width="1000" height="300" fill="url(#dots)"/>
+    <rect class="scan" x="0" y="0" width="1000" height="3" fill="#ffffff" fill-opacity="0.05"/>
+    <text class="sym f1 mono" x="880" y="90">{ }</text>
+    <text class="sym f2 mono" x="60" y="268">&lt;/&gt;</text>
+    <text class="sym f3 mono" x="905" y="230">λ</text>
+    <text class="sym f2 mono" x="790" y="60">01</text>
   </g>
-  <text class="name" x="500" y="136" text-anchor="middle">ADITYA CHAUHAN</text>
-  <text class="role" x="500" y="172" text-anchor="middle">MACHINE LEARNING  ·  FULL-STACK DEVELOPMENT</text>
-  <text class="tag" x="500" y="200" text-anchor="middle">Turning ideas into systems that work.</text>
+  <rect x="1" y="1" width="998" height="298" rx="21" fill="none" stroke="url(#neon)" stroke-width="2" stroke-opacity="0.7"/>
+  <g clip-path="url(#type)">
+    <text class="prompt mono" x="70" y="68">$ whoami</text>
+  </g>
+  <rect class="cursor" x="196" y="50" width="12" height="22" fill="#7ee787"/>
+  <text class="name sans" x="500" y="170" text-anchor="middle" filter="url(#glow)">Aditya Chauhan</text>
+  <g class="pill sans">
+    <g class="p1"><rect x="168" y="204" width="150" height="38" rx="19"/><text x="243" y="229" text-anchor="middle">ML</text></g>
+    <g class="p2"><rect x="334" y="204" width="190" height="38" rx="19"/><text x="429" y="229" text-anchor="middle">FULL-STACK</text></g>
+    <g class="p3"><rect x="540" y="204" width="150" height="38" rx="19"/><text x="615" y="229" text-anchor="middle">PYTHON</text></g>
+    <g class="p4"><rect x="706" y="204" width="126" height="38" rx="19"/><text x="769" y="229" text-anchor="middle">C++</text></g>
+  </g>
+  <text class="mono" x="500" y="272" text-anchor="middle" font-size="14" fill="#9aa5d6" fill-opacity="0.85">// B.Tech @ G.L. Bajaj  ·  building, breaking, shipping</text>
 </svg>
